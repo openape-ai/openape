@@ -39,9 +39,9 @@
     "@vitest/coverage-istanbul": "catalog:",
     "drizzle-orm": "^0.45.4",
     "eslint": "catalog:",
-    "knip": "^6.45.1",
+    "knip": "^6.48.0",
     "nostics": "1.2.0",
     "tsx": "^4.23.15",
-    "turbo": "^2.11.11"
+    "turbo": "^2.11.13"
   }
 }

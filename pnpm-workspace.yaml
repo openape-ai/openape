@@ -37,19 +37,19 @@ minimumReleaseAgeExclude:
 catalog:
   '@antfu/eslint-config': ^10.0.0
   '@changesets/cli': ^3.0.3
-  '@iconify-json/lucide': ^1.2.155
+  '@iconify-json/lucide': ^1.2.158
   '@nuxt/kit': ^4.6.4
   '@nuxt/module-builder': ^1.0.4
-  '@nuxt/ui': ^4.12.0
+  '@nuxt/ui': ^4.13.0
   '@types/node': ^22.20.5
   '@types/shell-quote': ^1.7.5
   '@types/web-push': ^3.6.4
   '@types/ws': ^8.18.1
-  '@vite-pwa/nuxt': ^2.0.1
+  '@vite-pwa/nuxt': ^2.0.4
   '@vitejs/plugin-vue': ^6.0.11
-  '@vitest/browser': ^5.1.0
-  '@vitest/browser-playwright': ^5.1.0
-  '@vitest/coverage-istanbul': ^5.1.0
+  '@vitest/browser': ^5.1.1
+  '@vitest/browser-playwright': ^5.1.1
+  '@vitest/coverage-istanbul': ^5.1.1
   '@vue/test-utils': ^2.6.0
   'aws4fetch': ^1.0.20
   'consola': ^3.4.2
@@ -59,8 +59,8 @@ catalog:
   'h3': ^1.15.11
   # GHSA-834v-8h66-3h79. Exact pin: 21.0.4 is still inside the seven-day quarantine.
   'happy-dom': 21.0.4
-  'jose': ^6.2.17
-  'marked': ^18.2.0
+  'jose': ^6.2.18
+  'marked': ^18.2.1
   # Nuxt/Nitro/Vite-builder advisories fixed in 4.6.3; 4.6.4 published 2026-11-02.
   'nuxt': ^4.6.4
   'ofetch': ^1.5.1
@@ -73,7 +73,7 @@ catalog:
   'tsup': ^9.0.0
   'typescript': ^5.9.3
   'ulid': ^3.0.2
-  'vitest': ^5.1.0
+  'vitest': ^5.1.1
   'vue': ^3.5.41
   'vue-tsc': ^3.3.5
   'web-push': ^4.0.0
