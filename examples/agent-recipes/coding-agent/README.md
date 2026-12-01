@@ -4,6 +4,14 @@ An autonomous coding agent: assigned issue → isolated worktree → edit →
 verify → PR → policy-gated merge. Built on the `@openape/agent-runtime` coding
 library (M1–M7) + orchestrator (`packages/agent-runtime/src/coding/coding-loop.ts`).
 
+> **Historical recipe.** Deploying it needs Troop. Production Troop was
+> retired on 2026-10-15 and now lives in the
+> [legacy repository](https://github.com/patrick-hofmann/legacy) (see
+> [`docs/operations/legacy-apps.md`](../../../docs/operations/legacy-apps.md)).
+> `apes agent deploy` calls Troop, so the "Deploy" and "Updating a deployed
+> agent" steps below no longer work and do not authorize restarting retired
+> infrastructure.
+
 ## Deploy
 
 ```bash
