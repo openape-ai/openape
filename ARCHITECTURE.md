@@ -133,7 +133,7 @@ captures the user-story guides (`compose/demo/run.sh`).
    pre-registration — the IdP fetches the SP's
    `/.well-known/oauth-client-metadata` instead.
 4. The IdP redirects back with a single-use code; the SP's
-   `api/callback.get.ts` exchanges it at the IdP's `/token`
+   `modules/nuxt-auth-sp/src/runtime/server/api/callback.get.ts` exchanges it at the IdP's `/token`
    (`packages/auth/src/sp/callback.ts`), verifies the JWT (issuer, audience,
    signature via JWKS), and sets an HttpOnly session cookie.
 
@@ -177,8 +177,8 @@ IdP token for SP-scoped tokens via RFC 8693 (`packages/cli-auth`).
   *are* the guide text; if the test fails, the guide entry does not exist, so
   docs cannot drift from the product. `compose/distribute-docs.mjs` ships the
   captured manifests + screenshots into each app's `/docs` pages.
-- **COPY-only prod images.** Prod images contain a prebuilt `.output` only —
-  the same artifact format as PR previews — so the image that passed the
+- **COPY-only prod images.** Prod images contain a prebuilt `.output` only,
+  so the image that passed the
   smoke test is byte-for-byte what runs in prod, and image builds take
   seconds. The old systemd units stay installed but disabled as a dormant
   fallback; containers run as the same uid/gid so either path owns the DBs.
