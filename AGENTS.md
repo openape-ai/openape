@@ -48,14 +48,14 @@ supply-chain quarantine and targeted overrides in `pnpm-workspace.yaml`.
   packaged boundaries; do not repeat every UI scenario in Electron or per host.
   Retire an existing assertion only after its replacement proves the same behavior.
 - Automatic CI is paused by the October 7, 2026 owner decision
-  (issue 1448, PR 296; confirmed for GitHub on November 16, 2026).
+  ([issue 1448](https://github.com/openape-ai/openape-history/issues/1781), [PR 296](https://github.com/openape-ai/openape-history/issues/1779); confirmed for GitHub on November 16, 2026).
   GitHub workflows and Dependabot were removed on November 20, 2026; inspect actual configuration before making a live-state claim.
   Merge after the required local checks without waiting for automatic CI.
   Do not re-enable CI or protection without a new owner decision. The local
   pre-push affected unit gate remains mandatory; deployments require `pnpm check:ci`.
 - If an external check is actually configured as required, it must pass for the
   reviewed source SHA; missing/skipped checks do not count as success. E2E and layout
-  are manual only by owner decision (issue 1379); never restore automatic jobs
+  are manual only by owner decision ([issue 1379](https://github.com/openape-ai/openape-history/issues/1526)); never restore automatic jobs
   or mandatory E2E/layout contexts without a new owner decision. Use explicit
   `--suite e2e` or `--suite layout` for relevant manual acceptance. Native Pods
   acceptance requires an available, unlocked Mac.
@@ -112,6 +112,6 @@ Keep the current issue/PR, worktree, SHA, actual check evidence and next step in
 [active work](docs/agents/active-work.md), updated inside the implementing PR.
 Record post-merge receipts (merge SHA, CI runs, evidence links, deployment state)
 as a comment on the merged PR (`gh pr comment`) and, where relevant,
-the issue. Never open a PR only to record a receipt (owner decision, issue 1431).
+the issue. Never open a PR only to record a receipt (owner decision, [issue 1431](https://github.com/openape-ai/openape-history/issues/1743)).
 Dated plans and old start prompts are historical context; current
 code/configuration and verified live state decide.

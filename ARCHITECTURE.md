@@ -149,9 +149,9 @@ IdP token for SP-scoped tokens via RFC 8693 (`packages/cli-auth`).
    and git.openape.ai (Forgejo) were retired in November 2026; their issue and
    PR history is in the private openape-ai/openape-history repository.
 2. **CI**: none on GitHub; workflows and Dependabot were removed in November
-   2026 by owner decision (after issue 1448 paused CI); the local pre-push hook
+   2026 by owner decision (after [issue 1448](https://github.com/openape-ai/openape-history/issues/1781) paused CI); the local pre-push hook
    runs the affected unit contract.
-   Coolify PR preview deployments were retired in issue 1556.
+   Coolify PR preview deployments were retired in [issue 1556](https://github.com/openape-ai/openape-history/issues/2169).
 3. **Tested-image deploy** (`scripts/deploy-image.mjs`,
    `pnpm run deploy:image <target…|--all>`): the maintainer's Mac builds the
    app with warm turbo caches, packages the `.output` into a COPY-only amd64

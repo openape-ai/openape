@@ -26,7 +26,7 @@ link their canonical issue instead of copying its lifecycle.
    complete issue URL, behavior change and actual validation evidence.
    Add an explicit issue/PR relation.
 6. Review the exact source/target pair and local check evidence. CI is paused
-   by owner decision (issue 1448); do not reactivate it or wait for external
+   by owner decision ([issue 1448](https://github.com/openape-ai/openape-history/issues/1781)); do not reactivate it or wait for external
    checks while paused. Merge with the reviewed pair; if either changes,
    review again.
    [Branch policy and recovery](docs/operations/branch-protection.md).
