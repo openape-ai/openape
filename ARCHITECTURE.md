@@ -133,7 +133,7 @@ captures the user-story guides (`compose/demo/run.sh`).
    pre-registration — the IdP fetches the SP's
    `/.well-known/oauth-client-metadata` instead.
 4. The IdP redirects back with a single-use code; the SP's
-   `api/callback.get.ts` exchanges it at the IdP's `/token`
+   `modules/nuxt-auth-sp/src/runtime/server/api/callback.get.ts` exchanges it at the IdP's `/token`
    (`packages/auth/src/sp/callback.ts`), verifies the JWT (issuer, audience,
    signature via JWKS), and sets an HttpOnly session cookie.
 
@@ -149,9 +149,9 @@ IdP token for SP-scoped tokens via RFC 8693 (`packages/cli-auth`).
    and git.openape.ai (Forgejo) were retired in November 2026; their issue and
    PR history is in the private openape-ai/openape-history repository.
 2. **CI**: none on GitHub; workflows and Dependabot were removed in November
-   2026 by owner decision (after issue 1448 paused CI); the local pre-push hook
+   2026 by owner decision (after [issue 1448](https://github.com/openape-ai/openape-history/issues/1781) paused CI); the local pre-push hook
    runs the affected unit contract.
-   Coolify PR preview deployments were retired in issue 1556.
+   Coolify PR preview deployments were retired in [issue 1556](https://github.com/openape-ai/openape-history/issues/2169).
 3. **Tested-image deploy** (`scripts/deploy-image.mjs`,
    `pnpm run deploy:image <target…|--all>`): the maintainer's Mac builds the
    app with warm turbo caches, packages the `.output` into a COPY-only amd64
@@ -177,8 +177,8 @@ IdP token for SP-scoped tokens via RFC 8693 (`packages/cli-auth`).
   *are* the guide text; if the test fails, the guide entry does not exist, so
   docs cannot drift from the product. `compose/distribute-docs.mjs` ships the
   captured manifests + screenshots into each app's `/docs` pages.
-- **COPY-only prod images.** Prod images contain a prebuilt `.output` only —
-  the same artifact format as PR previews — so the image that passed the
+- **COPY-only prod images.** Prod images contain a prebuilt `.output` only,
+  so the image that passed the
   smoke test is byte-for-byte what runs in prod, and image builds take
   seconds. The old systemd units stay installed but disabled as a dormant
   fallback; containers run as the same uid/gid so either path owns the DBs.
@@ -192,7 +192,5 @@ IdP token for SP-scoped tokens via RFC 8693 (`packages/cli-auth`).
   be checked against the spec repo first — divergence requires explicit
   human sign-off (`docs/agents/engineering-guide.md`).
 - **Definition of done is mechanical.** The pre-push hook runs the affected
-  unit contract (lint, typecheck, tests) once; commits run only branch and
-  lockfile guards, app changes additionally build the app and deployments
-  require `pnpm check:ci` (`AGENTS.md`; `docs/agents/engineering-guide.md`,
-  "Workflow: Definition of Done").
+  unit contract (lint, typecheck, tests); the full rule is the check contract
+  in `AGENTS.md`, "Build and verify".
