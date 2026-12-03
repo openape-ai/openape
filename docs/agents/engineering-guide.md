@@ -166,17 +166,11 @@ Ablauf pro Target: turbo build (.output, Mac, warme Caches) → COPY-only amd64-
 
 ## Workflow: Definition of Done
 
-Use focused checks while editing. Commits run branch and lockfile guards only.
-The pre-push hook runs the complete affected unit contract once, including lint,
-typecheck and tests for changed workspaces and their transitive consumers. Do
-not add a second repository-wide lint/typecheck or affected run before commits.
-For handoff without a push, run the affected unit contract explicitly once.
-
-For Nuxt module changes, include the module's playground typecheck through the
-existing workspace scripts. For app changes, build the changed app and exercise
-its relevant tests. E2E/layout acceptance stays explicit and manual.
-Deployments require full `pnpm check:ci`; failed gates still block delivery.
-See [the check contract](../operations/checks.md) for scope and evidence.
+The check contract lives in [AGENTS.md, "Build and verify"](../../AGENTS.md#build-and-verify);
+its affected unit gate covers changed workspaces and their transitive consumers.
+For Nuxt module changes, also include the module's playground typecheck through
+the existing workspace scripts. Failed gates block delivery; see
+[the check details](../operations/checks.md) for scope and evidence.
 
 ## Policy: UI wird mit Komponenten-Tests entwickelt
 
@@ -313,8 +307,10 @@ inspect the screenshots and publish with `ape-reports publish report.html --cate
 and category `Plans`. Read `packages/ape-testruns/RENDERING.md` for the input contract. New authoring uses `openape.test-run/1` and `openape.plan/2`,
 validated by `packages/ape-testruns/schemas/report.schema.json`. Canonical HTML
 structure lives in `packages/ape-testruns/templates/test-run.html` and `plan.html`.
-Keep commands, tested commit, outcomes and limitations accurate. Default publication
-is private; status metadata never grants access or records owner approval.
+Keep commands, tested commit, outcomes and limitations accurate, then verify the
+returned link and category. Default publication is private; status metadata never
+grants access or records owner approval. Plans use the local plan template and
+`ape-reports`; private documents require owner access. Keep local exports when needed.
 
 ### Plan reading experience
 

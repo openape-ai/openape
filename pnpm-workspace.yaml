@@ -33,23 +33,29 @@ minimumReleaseAgeExclude:
   # body-parser 2.4.0: GHSA-27r3-jxmh-p828. Exact override pin, see overrides.
   # Published 2026-10-22 11:39 UTC; eligible 2026-10-29 11:39 UTC.
   - body-parser
+  # cross-spawn 7.1.2: GHSA-ghv9-86vm-4v8m (issue 697). Exact override pin.
+  # Published 2026-11-29 03:57 UTC; eligible 2026-12-06 03:57 UTC.
+  - cross-spawn
+  # tar 8.0.5: 19 high advisories fixed only in 8.x (issue 700). Exact override pin.
+  # Published 2026-12-02 00:05 UTC; eligible 2026-12-09 00:05 UTC.
+  - tar
 
 catalog:
   '@antfu/eslint-config': ^10.0.0
   '@changesets/cli': ^3.0.3
-  '@iconify-json/lucide': ^1.2.155
+  '@iconify-json/lucide': ^1.2.158
   '@nuxt/kit': ^4.6.4
   '@nuxt/module-builder': ^1.0.4
-  '@nuxt/ui': ^4.12.0
+  '@nuxt/ui': ^4.13.0
   '@types/node': ^22.20.5
   '@types/shell-quote': ^1.7.5
   '@types/web-push': ^3.6.4
   '@types/ws': ^8.18.1
-  '@vite-pwa/nuxt': ^2.0.1
+  '@vite-pwa/nuxt': ^2.0.4
   '@vitejs/plugin-vue': ^6.0.11
-  '@vitest/browser': ^5.1.0
-  '@vitest/browser-playwright': ^5.1.0
-  '@vitest/coverage-istanbul': ^5.1.0
+  '@vitest/browser': ^5.1.1
+  '@vitest/browser-playwright': ^5.1.1
+  '@vitest/coverage-istanbul': ^5.1.1
   '@vue/test-utils': ^2.6.0
   'aws4fetch': ^1.0.20
   'consola': ^3.4.2
@@ -59,8 +65,8 @@ catalog:
   'h3': ^1.15.11
   # GHSA-834v-8h66-3h79. Exact pin: 21.0.4 is still inside the seven-day quarantine.
   'happy-dom': 21.0.4
-  'jose': ^6.2.17
-  'marked': ^18.2.0
+  'jose': ^6.2.18
+  'marked': ^18.2.1
   # Nuxt/Nitro/Vite-builder advisories fixed in 4.6.3; 4.6.4 published 2026-11-02.
   'nuxt': ^4.6.4
   'ofetch': ^1.5.1
@@ -73,7 +79,7 @@ catalog:
   'tsup': ^9.0.0
   'typescript': ^5.9.3
   'ulid': ^3.0.2
-  'vitest': ^5.1.0
+  'vitest': ^5.1.1
   'vue': ^3.5.41
   'vue-tsc': ^3.3.5
   'web-push': ^4.0.0
@@ -98,7 +104,10 @@ overrides:
   browserslist: ">=4.28.7 <5"
   '@babel/plugin-transform-modules-systemjs': '>=7.29.4'
   '@hono/node-server': '>=2.0.5'
-  'tar@>=7 <7.5.21': '>=7.5.21'
+  # @mapbox/node-pre-gyp asks for tar 7; it uses only tar.create/tar.extract,
+  # which the CommonJS export of 8.x still provides.
+  'tar@7': 8.0.5
+  'cross-spawn@7': 7.1.2
   # ReDoS follow-ups; all three published 2026-09-14, quarantine passed.
   'brace-expansion@1': 1.1.21
   'brace-expansion@2': 2.1.7
