@@ -15,12 +15,8 @@ link their canonical issue instead of copying its lifecycle.
    preferably in a dedicated worktree. Preserve other worktrees and local work.
 3. Select the installed Node pin with `. ./scripts/activate-node.sh` and install
    using `pnpm install --frozen-lockfile`. Run focused checks while developing.
-4. Commits run branch and lockfile guards only. The pre-push hook runs the
-   complete affected unit contract once, including lint/typecheck; do not add
-   a duplicate full or affected gate before commits. For handoff without a push,
-   run `pnpm check:affected --base origin/main --head HEAD --suite unit` once.
-   App changes also require an app build and relevant tests. E2E/layout remain
-   manual; deployments require full `pnpm check:ci`.
+4. Follow the [check contract](AGENTS.md#build-and-verify): the pre-push hook
+   runs the affected unit gate; do not repeat it before commits.
    [Check details and logs](docs/operations/checks.md).
 5. Push the branch to the canonical remote and open a GitHub PR. Include the
    complete issue URL, behavior change and actual validation evidence.

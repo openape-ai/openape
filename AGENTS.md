@@ -37,9 +37,7 @@ The Node engine minimum describes compatibility; `.nvmrc` fixes development/CI.
 supply-chain quarantine and targeted overrides in `pnpm-workspace.yaml`.
 
 - Use the mildest sufficient verification: unit/affected checks first, focused
-  behavioral checks next, full-application E2E last. The pre-push hook runs
-  `pnpm check:affected --base origin/main --head HEAD --suite unit`; automatic
-  CI remains paused under the owner decision below. Run a workspace's E2E or layout suite
+  behavioral checks next, full-application E2E last. Run a workspace's E2E or layout suite
   locally only while working on it (Pods: `test:fast` without Electron).
 - For Pods UI iteration, follow [the test selection table](apps/openape-pods/docs/testing.md#choose-the-check-for-the-change):
   run focused browser tests with real CSS for presentation and interactions;
@@ -51,8 +49,7 @@ supply-chain quarantine and targeted overrides in `pnpm-workspace.yaml`.
   (issue 1448, PR 296; confirmed for GitHub on November 16, 2026).
   GitHub workflows and Dependabot were removed on November 20, 2026; inspect actual configuration before making a live-state claim.
   Merge after the required local checks without waiting for automatic CI.
-  Do not re-enable CI or protection without a new owner decision. The local
-  pre-push affected unit gate remains mandatory; deployments require `pnpm check:ci`.
+  Do not re-enable CI or protection without a new owner decision.
 - If an external check is actually configured as required, it must pass for the
   reviewed source SHA; missing/skipped checks do not count as success. E2E and layout
   are manual only by owner decision (issue 1379); never restore automatic jobs
@@ -61,30 +58,22 @@ supply-chain quarantine and targeted overrides in `pnpm-workspace.yaml`.
   acceptance requires an available, unlocked Mac.
 - `--dry-run` explains scope; `.openape/check-results/` holds complete logs and
   summaries. See [checks](docs/operations/checks.md). Do not bypass a failed gate.
-- Commits run only branch and lockfile guards. The pre-push hook is the single
+- Check contract (canonical; other documents link here): commits run only
+  branch and lockfile guards. The pre-push hook runs
+  `pnpm check:affected --base origin/main --head HEAD --suite unit` as the single
   complete local affected unit gate, including lint and typecheck; do not add
   separate repository-wide lint/typecheck or repeat that contract before commit.
   During iteration run focused checks. For a handoff without a push, run the
   affected unit gate explicitly once. For app changes also build that app and
-  exercise relevant tests. Deployments still require full `pnpm check:ci`.
+  exercise relevant tests. E2E/layout stay manual; deployments require full
+  `pnpm check:ci`.
 - Build consumed workspaces serially before checks; the shared script does this.
   Avoid concurrent fresh declaration builds during typechecks.
 - Visible Vue state and interactions need component tests. Geometry needs a real
   browser test where actual CSS is loaded. Do not bypass authentication to view
   a private page. Publish actual results and personally inspected screenshots
-  through OpenApe Reports under Test Runs, then verify the returned link and
-  category. Use `ape-report-render test-run` with actual evidence, then
-  `ape-reports publish --category 'Test Runs'`. New inputs use `openape.test-run/1` and `openape.plan/2`; read
-  [the contract](packages/ape-testruns/RENDERING.md) and
-  [schema](packages/ape-testruns/schemas/report.schema.json). The reviewed
-  [Test Run](packages/ape-testruns/templates/test-run.html) and
-  [Plan](packages/ape-testruns/templates/plan.html) files are canonical.
-  New Plans are bilingual English/German with German default, a template language switch,
-  a TL;DR directly below the title and a short Problem → Impact → Approach → Outcome
-  overview before implementation details. Use the bilingual example and complete
-  source-bound translations; keep status, original approval and evidence shared.
-  Plans use the local plan template and `ape-reports`; private documents require owner access. Keep local exports when needed.
-  See the [engineering guide](docs/agents/engineering-guide.md).
+  through OpenApe Reports under Test Runs; how to author and publish Test Runs
+  and Plans: [engineering guide](docs/agents/engineering-guide.md#report-templates).
 - Generated map/graph: `pnpm graph`; freshness: `pnpm docs:check`. Add purposes
   in `.openape/workspace-purpose.json` when introducing a workspace.
 

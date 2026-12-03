@@ -192,7 +192,5 @@ IdP token for SP-scoped tokens via RFC 8693 (`packages/cli-auth`).
   be checked against the spec repo first — divergence requires explicit
   human sign-off (`docs/agents/engineering-guide.md`).
 - **Definition of done is mechanical.** The pre-push hook runs the affected
-  unit contract (lint, typecheck, tests) once; commits run only branch and
-  lockfile guards, app changes additionally build the app and deployments
-  require `pnpm check:ci` (`AGENTS.md`; `docs/agents/engineering-guide.md`,
-  "Workflow: Definition of Done").
+  unit contract (lint, typecheck, tests); the full rule is the check contract
+  in `AGENTS.md`, "Build and verify".
