@@ -91,6 +91,13 @@
       "entry": ["**/*.{test,spec}.ts!"],
       "project": "src/**/*.ts"
     },
+    "packages/proxy": {
+      "entry": ["**/*.{test,spec}.ts!"],
+      "project": "src/**/*.ts",
+      // Daemon tests start the CLI as `node --import tsx`, a loader named in a
+      // spawn argument rather than imported.
+      "ignoreDependencies": ["tsx"]
+    },
     "packages/protocol-conformance": {
       // No src/: the package IS the conformance suite.
       "entry": ["test/**/*.test.ts"],
@@ -143,7 +150,18 @@
         "src/worker/master/host.ts",
         "src/main/connections/auth-host.ts"
       ],
-      "project": "**/*.{ts,vue}"
+      "project": "**/*.{ts,vue}",
+      // scripts/npm-runtime.mjs copies node_modules/npm into the app bundle by
+      // path; nothing imports it.
+      "ignoreDependencies": ["npm"]
+    },
+    "apps/openape-pods-relay": {
+      "entry": ["*.config.ts", "**/*.{test,spec}.ts", "{scripts,tests,e2e}/**/*.{ts,mjs}"],
+      "project": "**/*.{ts,vue}",
+      // The relay imports Pods renderer and test sources by relative path
+      // (../../openape-pods/src/...); the workspace link keeps the build order
+      // and those sources' dependencies installed.
+      "ignoreDependencies": ["@openape/pods"]
     },
     // CLI/daemon apps: bundler config supplies the entry points.
     "apps/openape-nest": {

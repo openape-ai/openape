@@ -38,6 +38,7 @@
     "vue": "catalog:"
   },
   "devDependencies": {
+    "@lydell/node-pty": "1.2.0-beta.12",
     "@openape/apes": "workspace:*",
     "@openape/cli-auth": "workspace:*",
     "@openape/core": "workspace:*",
@@ -45,7 +46,6 @@
     "@openape/pods-protocol": "workspace:*",
     "@types/node": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
-    "@vitest/browser": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "@vue/test-utils": "catalog:",
     "acorn": "8.18.0",

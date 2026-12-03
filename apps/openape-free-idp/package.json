@@ -43,7 +43,6 @@
     "@vite-pwa/workbox-swkit": "^8.0.15",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/test-utils": "catalog:",
-    "h3": "catalog:",
     "happy-dom": "catalog:",
     "openape-e2e": "workspace:*",
     "typescript": "catalog:",
