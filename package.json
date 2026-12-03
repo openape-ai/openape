@@ -35,13 +35,10 @@
   "devDependencies": {
     "@antfu/eslint-config": "catalog:",
     "@changesets/cli": "catalog:",
-    "@libsql/client": "^0.18.0",
     "@vitest/coverage-istanbul": "catalog:",
-    "drizzle-orm": "^0.45.4",
     "eslint": "catalog:",
     "knip": "^6.48.0",
-    "nostics": "1.2.0",
-    "tsx": "^4.23.15",
+    "marked": "catalog:",
     "turbo": "^2.11.13"
   }
 }
