@@ -2,7 +2,6 @@
 """Supplement the legacy backup with encrypted, non-pruning recovery snapshots."""
 from contextlib import closing
 from pathlib import Path
-from coolify_lifecycle import capture as capture_coolify
 import datetime as dt
 import fcntl
 import hashlib
@@ -53,10 +52,10 @@ def capture_sqlite(source, target):
 
 def source_paths(containers):
     required = ['/etc', '/usr/local', '/srv', '/var/lib/forgejo', '/data/registry',
-                '/data/coolify', '/data/health-export', '/home/openape/registry',
+                '/data/health-export', '/home/openape/registry',
                 '/home/ubuntu/jjq.env', '/opt/openape-issue-archive',
                 '/var/lib/forgejo-runner/.runner', '/var/lib/forgejo-runner/config.yml',
-                '/var/spool/cron', '/root/coolify-v4.1.3-compose']
+                '/var/spool/cron']
     paths = {Path(p) for p in required}
     for home in ['/root', '/home/openape', '/home/ubuntu']:
         for name in ['.ssh', '.docker', '.config']:
@@ -162,7 +161,6 @@ def main():
         for source in dbs:
             capture_sqlite(source, staging / 'sqlite' / source.relative_to('/'))
         legacy.log('Consistent SQLite snapshots captured, including Reports journal and Health')
-        coolify_capture = capture_coolify(staging / 'coolify.sql')
         mysql_capture = mysql_dump(containers, staging / 'jjq.sql')
         legacy.log('External JJQ database captured over verified TLS')
         image_tar = BASE / 'images.tar'
@@ -174,7 +172,7 @@ def main():
             write_json(identity, image_ids)
         manifest = {'schema': 'openape.recovery/1', 'capturedAt': dt.datetime.now(dt.timezone.utc).isoformat(),
                     'sourceRoots': [str(p) for p in paths], 'sqlite': [str(p) for p in dbs],
-                    'coolify': coolify_capture, 'containerCount': len(containers), 'imageCount': len(image_ids), 'mysqlTableEngines': mysql_capture['tableEngines'], 'mysql': mysql_capture,
+                    'containerCount': len(containers), 'imageCount': len(image_ids), 'mysqlTableEngines': mysql_capture['tableEngines'], 'mysql': mysql_capture,
                     'reports': {'policyFreshness': 'Captured matching revision only; current authoritative policy required before exposure'},
                     'limits': ['Per-database consistency; no global transaction', 'Redis cache and transient mail queue not restored',
                                'Live filesystem changes are not a point-in-time block snapshot']}
@@ -189,7 +187,7 @@ def main():
         excluded = [str(p) for p in dbs] + [str(p) + suffix for p in dbs for suffix in ('-wal', '-shm', '-journal')]
         excluded += [str(REPORTS) + '.policies.json', '**/logs/**', '**/log/**', '**/.cache/**',
                      '/var/lib/forgejo/data/sessions/**', '/var/lib/forgejo/data/tmp/**',
-                     '/data/coolify/backups/**', '**/_uploads/**']
+                     '**/_uploads/**']
         excludes.write_text('\n'.join(excluded) + '\n')
         legacy.log('Uploading encrypted incremental snapshot; retention disabled')
         raw = run(['/usr/local/sbin/openape-recovery-restic', 'backup', '--json', '--tag', 'chatty-recovery-v1',

@@ -8,52 +8,6 @@ function python(source) {
   assert.equal(result.status, 0, result.stderr)
 }
 
-test('active database absence fails without falling back to an archive', () => {
-  python(`
-import tempfile, pathlib, os
-from unittest.mock import patch
-from subprocess import CompletedProcess
-from coolify_lifecycle import capture
-with tempfile.TemporaryDirectory() as d:
-    root=pathlib.Path(d)
-    with patch('coolify_lifecycle.subprocess.run', return_value=CompletedProcess([], 1)):
-        try:
-            capture(root/'dump.sql', root/'missing.json', os.getuid())
-        except RuntimeError as error:
-            assert 'active database dump failed' in str(error)
-        else:
-            raise AssertionError('Missing active DB accepted')
-    assert not (root/'dump.sql').exists()
-`)
-})
-
-test('retired backup uses verified archive without Docker and rejects changed bytes', () => {
-  python(`
-import tempfile, pathlib, os, json, hashlib
-from unittest.mock import patch
-from coolify_lifecycle import capture
-with tempfile.TemporaryDirectory() as d:
-    root=pathlib.Path(d); archive=root/'archive.sql'; receipt=root/'receipt.json'; config=root/'policy.json'
-    archive.write_text('-- PostgreSQL database dump complete\\n')
-    sha=hashlib.sha256(archive.read_bytes()).hexdigest()
-    receipt.write_text(json.dumps(dict(archiveSha256=sha,restoredSha256=sha,restoreCheck='passed',snapshot='a'*64,verifiedAt='2026-11-04T00:00:00Z',independentLocation='isolated fixture')))
-    config.write_text(json.dumps(dict(state='retired',archive=str(archive),receipt=str(receipt),sha256=sha)))
-    for p in [archive,receipt,config]: p.chmod(0o600)
-    with patch('coolify_lifecycle.subprocess.run', side_effect=AssertionError('Retired path called Docker')):
-        first=capture(root/'first.sql',config,os.getuid())
-        second=capture(root/'second.sql',config,os.getuid())
-        assert first==second and first['state']=='retired'
-        archive.write_text('changed\\n-- PostgreSQL database dump complete\\n')
-        try: capture(root/'bad.sql',config,os.getuid())
-        except RuntimeError: pass
-        else: raise AssertionError('Changed archive accepted')
-        receipt.unlink()
-        try: capture(root/'missing.sql',config,os.getuid())
-        except FileNotFoundError: pass
-        else: raise AssertionError('Missing receipt accepted')
-`)
-})
-
 test('cleanup protects running and rollback IDs, tagged images and recent/in-use cache', () => {
   python(`
 from bounded_cleanup import select, MAX_BYTES
