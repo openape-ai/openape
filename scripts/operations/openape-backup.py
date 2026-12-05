@@ -8,7 +8,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from coolify_lifecycle import capture as capture_coolify
 import re
 import shutil
 import sqlite3
@@ -114,7 +113,7 @@ def restore_check(bundle, work, manifest):
     restore = work / 'restore'
     restore.mkdir()
     with tarfile.open(bundle, 'r:gz') as archive:
-        for name in ('forgejo.db', 'app-dbs.tar.gz', 'coolify.sql'):
+        for name in ('forgejo.db', 'app-dbs.tar.gz'):
             member = archive.getmember(name)
             if not member.isfile():
                 raise RuntimeError(f'Unexpected archive member: {name}')
@@ -134,10 +133,6 @@ def restore_check(bundle, work, manifest):
             with apps.extractfile(member) as src, target.open('wb') as dst:
                 shutil.copyfileobj(src, dst)
             check_sqlite(target)
-    with (restore / 'coolify.sql').open('rb') as stream:
-        stream.seek(max(0, (restore / 'coolify.sql').stat().st_size - 4096))
-        if b'PostgreSQL database dump complete' not in stream.read():
-            raise RuntimeError('PostgreSQL dump completion marker missing')
     log(f'Retrieved archive restored: Forgejo and {len(expected)} application SQLite databases pass quick_check')
 
 
@@ -166,9 +161,8 @@ def backup(bucket, skip_retention):
              '--exclude=forgejo.db-wal', '--exclude=forgejo.db-shm', '--exclude=sessions',
              '--exclude=tmp', '-C', '/var/lib/forgejo', 'data'])
         shutil.copyfile('/etc/forgejo/app.ini', payload / 'forgejo-app.ini')
-        coolify_capture = capture_coolify(payload / 'coolify.sql')
         manifest = {'schema': 'openape.host-backup/1', 'createdAt': dt.datetime.now(dt.timezone.utc).isoformat(),
-                    'databases': entries, 'coolify': coolify_capture, 'scope': 'Forgejo data/config, application SQLite snapshots, Coolify PostgreSQL dump'}
+                    'databases': entries, 'scope': 'Forgejo data/config, application SQLite snapshots'}
         (payload / 'manifest.json').write_text(json.dumps(manifest, indent=2))
         name = 'openape-backup-' + dt.datetime.now().strftime('%Y%m%d-%H%M%S') + '.tar.gz'
         bundle = work / name

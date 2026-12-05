@@ -2,10 +2,8 @@
 
 The Chatty edge uses the digest-pinned [Compose contract](../../compose/traefik/edge.compose.yaml).
 The owner is the SSH operator, using project/container `openape-proxy` and
-`/srv/openape-proxy/compose.yaml`. Coolify management was stopped in M5 and is retained only for rollback (see
+`/srv/openape-proxy/compose.yaml`. Coolify is removed (see
 [Operating Chatty without Coolify](independent-operations.md#operating-chatty-without-coolify-m7)).
-If it is ever restarted, its server proxy type stays `NONE` (Custom Proxy) with `force_stop=true`. This is operational
-separation, not isolation from an administrator with Docker/root privileges.
 
 ## Protected runtime contract
 
@@ -81,12 +79,3 @@ This procedure does not retire Coolify management, alter cleanup/monitoring duti
 remove static sites or authorize the later M4–M7 milestones. Record actual results
 and limitations in a private Test Run; put post-merge receipts on the implementing
 PR and its explicitly related issue.
-
-## Missing original container
-
-The November 4 M4 reconciliation found the retained old proxy container absent;
-its removal cause is unproven. Protected configuration and the exact image remain.
-Use the reconstruction-aware procedure in
-[independent operations](independent-operations.md#proxy-rollback-when-the-old-container-is-absent)
-instead of assuming `docker start coolify-proxy` can restore it. Keep current
-ACME state and one writer; validate the reconstructed definition before cutover.
