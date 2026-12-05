@@ -100,9 +100,11 @@ exec(compile(ast.Module([n for n in tree.body if getattr(n, 'name', '') == 'sour
 labels = {'com.docker.compose.project.config_files': '/home/openape/projects/app/compose.yml',
           'com.docker.compose.project.working_dir': '/home/openape/projects/app'}
 with patch.object(Path, 'exists', lambda self: True), patch.object(Path, 'glob', lambda self, pattern: iter([])):
-    paths = namespace['source_paths']([dict(Config=dict(Labels=labels), Mounts=[]), dict(Config=dict(Labels=None), Mounts=[])])
+    volume = dict(Type='volume', Source='/data/docker/volumes/app_data/_data')
+    paths = namespace['source_paths']([dict(Config=dict(Labels=labels), Mounts=[volume]), dict(Config=dict(Labels=None), Mounts=[])])
 assert Path('/home/openape/projects/app/compose.yml') in paths, paths
 assert Path('/home/openape/projects/app/.env') in paths, paths
+assert Path('/data/docker/volumes/app_data/_data') in paths, paths
 `)
 })
 

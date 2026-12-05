@@ -76,7 +76,8 @@ def source_paths(containers):
         if workdir and (Path(workdir) / '.env').exists():
             paths.add(Path(workdir) / '.env')
         for mount in container['Mounts']:
-            if mount['Type'] == 'bind' and mount['Source'] != '/var/run/docker.sock':
+            # Named volumes hold application data too (e.g. Compose-managed SQLite and uploads).
+            if mount['Type'] in ('bind', 'volume') and mount['Source'] != '/var/run/docker.sock':
                 paths.add(Path(mount['Source']))
     for path in paths:
         if not path.exists():
