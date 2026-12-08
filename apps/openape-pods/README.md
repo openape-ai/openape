@@ -151,7 +151,7 @@ Uncommitted blobs remain unreachable; retries cannot silently change a source
 version or claim. Future-schema databases are rejected before modification;
 migration preserves a pre-upgrade SQLite backup.
 
-Schema 46 (issue 1455, M8) is one baseline, `src/worker/storage/schema.ts`: a new
+Schema 46 ([issue 1455](https://github.com/openape-ai/openape-history/issues/1820), M8) is one baseline, `src/worker/storage/schema.ts`: a new
 profile is created from it directly, and a schema-45 profile or backup is rebuilt
 into exactly that schema after its verified pre-upgrade copy (`upgrade.ts`).
 Profiles and backups below schema 45 are refused unchanged; open or restore them
@@ -215,7 +215,9 @@ atomic provisioning store; the Free IdP uses one SQL transaction for account
 and key creation. Disabled or conflicting identities require explicit recovery.
 The route creates no grants and does not invoke the normal safe-command seeder.
 
-For the current authorization path, see [Program calls](#program-calls-issue-1473-revision-4).
+For the current authorization path introduced in
+[issue 1473](https://github.com/openape-ai/openape-history/issues/1919), see
+[Program calls](#program-calls-issue-1473-revision-4).
 
 M3B verification covered identity provisioning and the broker implementation of
 that milestone using Ed25519 signatures, local HTTP IdP fixtures, SQLite,
@@ -413,8 +415,7 @@ or in the owner's MCP session; a model never approves it.
 
 ## M11: account onboarding
 
-The sidebar account button opens central account management. It shows exactly
-two accounts: Codex / GPT and the owner's DDISA account. The DDISA identity
+The sidebar account button opens the owner's DDISA account. The DDISA identity
 provider is discovered from the DDISA TXT record of the entered email's domain.
 Every Pod and grant uses that single owner implicitly.
 Signing in again with the same email keeps the connection and its Pod bindings;
@@ -565,17 +566,12 @@ boundary, clean-machine, actual provider/tenant refresh, physical sleep/wake and
 OS/CPU evidence. This separation permits testing a signed candidate before approving
 a release. The release review is an operator attestation, not an automated proof.
 
-The signing pipeline signs the three native executables before packaging, updates
-their runtime hashes, and prevents the packager from signing them a second time.
+The signing pipeline signs `dist/native/pods-helper` before recording its hash
+in the distribution bill of materials. The packager skips re-signing the helper.
 Electron receives only the JIT entitlement; there is no full-disk, root or App Sandbox
 entitlement. The app is verified, notarized and stapled before DMG generation; the
 DMG is then signed/notarized/stapled and checksummed. Actual hardened-runtime behavior
 and entitlements remain unverified until the candidate suite runs with Developer ID.
-
-The upstream o365 revision declares MIT without shipping LICENSE. Codex native Rust
-and Go dependency notices and the build-host public CA bundle require redistribution
-review. Npm metadata and collected text do not close those native license gates.
-No invented license text or real signing/provider secret is included.
 
 Manual update preparation uses fixed `codesign`, `spctl` and `plutil` calls to verify
 both installed and candidate apps, the same Developer ID team, application identity,
@@ -686,8 +682,8 @@ approvals and requires values to be assigned again.
 
 The credential broker uses a separate private script operation, verifies the pinned
 run lease and assigned alias before and after decryption, and never automatically
-places values in inputs, environment, prompts, metadata or audit messages. Codex
-still has only the assigned ape-shell gateway and cannot call credentials.get.
+places values in inputs, environment, prompts, metadata or audit messages.
+Proxy model calls accept text and have no access to `credentials.get`.
 Existing shared provider OAuth tokens cannot be extracted through this API.
 A script can explicitly include its readable secret in a prompt, log,
 checkpoint or file. Synthetic validation uses fake values and is not a proof of

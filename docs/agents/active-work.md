@@ -2487,4 +2487,4 @@ are implied by merging this preparation increment.
 # Pods program authorization guide — issue 709
 
 - Issue: https://github.com/openape-ai/openape/issues/709. Branch and worktree: `bugfix/issue-709-pods-authorization-guide`, T3 checkout `t3-4732cf97-5896be8aa60b2b27`, base `b0e8dbb2b`.
-- Verified the README against the desktop broker, the ape-shell machine authorizer and its token checks. Next: review the documentation PR.
+- Verified the README against the desktop broker, the ape-shell machine authorizer and its token checks. The affected unit gate passed on `0566474b1`. Next: review [PR 711](https://github.com/openape-ai/openape/pull/711).
