@@ -215,28 +215,12 @@ atomic provisioning store; the Free IdP uses one SQL transaction for account
 and key creation. Disabled or conflicting identities require explicit recovery.
 The route creates no grants and does not invoke the normal safe-command seeder.
 
-Since issue 1473 (revision 4) the desktop knows no Shapes adapters. Before each
-call the broker verifies the assigned program file and asks the IdP
-(`POST /api/grants/authorize`) with the program's command name, its file hash and
-the exact argv; it starts the separate native tool sandbox only with a command
-token whose signature, issuer, Pod identity, execution target, argv hash and
-program hash it verified (see "Program calls" below). It neither resolves commands,
-installs adapters, invokes generic fallback nor executes shell text. Scripts must
-declare the capability and retain a current resource/assignment lease.
+For the current authorization path, see [Program calls](#program-calls-issue-1473-revision-4).
 
-Only the authorized tool gets its connection cache. Cache updates are serialized,
-encrypted and flushed before cleanup, including refresh followed by a failed
-read. The broker bounds execution time and output, redacts original/rotated cache
-strings and polls identity/key/grant liveness during execution. Revocation or
-an unavailable authority cancels the tool. These controls do not make arbitrary
-third-party tools trustworthy: the assigned executable and entry files must be
-pinned and reviewed. Production provider network access is still unwired.
-
-Verification uses actual Ed25519 signatures, local HTTP IdP fixtures, SQLite
-transactions, native deny-default policies and development/packaged Electron
-runtimes. No real identities, Keychain items, provider credentials or grants have
-been accessed. The existing resource UI remains the M3A view; script dispatch and
-owner connection onboarding are M4 and M11.
+M3B verification covered identity provisioning and the broker implementation of
+that milestone using Ed25519 signatures, local HTTP IdP fixtures, SQLite,
+native sandbox policies and development and packaged Electron runtimes. Those
+checks used no real identities, Keychain items, provider credentials or grants.
 
 The app keeps the existing `@openape/apes` workspace only as a build dependency for
 the bundled ape-shell; desktop code must not import it or any other Shapes resolver
@@ -246,9 +230,11 @@ engine or new third-party authentication dependency is introduced.
 ## Program calls (issue 1473, revision 4)
 
 A program is assigned by its path, content hash, optional runtime descriptor and
-network hosts. Every ordinary program call is forwarded to ape-shell, which asks
-the IdP to resolve and authorize the exact target, argv and script/file hashes.
-The IdP owns Shapes and domain presentation; Pods does not interpret mail actions.
+network hosts. For an ordinary assigned program call, the desktop broker checks
+the pinned files and passes the exact invocation to ape-shell. Ape-shell requests
+authorization from the IdP, which resolves the command and owns its Shapes and
+domain presentation. Before execution, ape-shell verifies the returned token's
+signature, issuer, Pod identity, target host, argv and program and script hashes.
 A pending decision is awaited without consuming the active execution budget.
 Denied/revoked decisions never start the target. Reusable tokens retain all exact
 bindings; single-use decisions are consumed once and never cached.

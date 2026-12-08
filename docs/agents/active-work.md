@@ -2483,3 +2483,8 @@ are implied by merging this preparation increment.
 - All 40 retained container identities/start times and 52 HTTPS/TLS baselines match. All five management containers run; only the Coolify scheduler worker and narrow writer flags are fenced. Its stale read-only environment bind is documented; do not restart the worker against it. Active file Preview remains available. Reports checkpoint ownership/rotation is documented, not automatically scheduled.
 - CRM passed before/after changes and at final acceptance using normal VPN DNS, trusted TLS, login/state/details/search/logout. A pre-change HTTP 502 coincided with an independent CRM deployment; progression stopped until two full checks passed. No CRM/VPN change by M4.
 - Five focused checks and full `pnpm check:ci` pass; final push runs the affected gate. Private evidence source: `/Users/owner/Documents/ChatGPT/General/outputs/chatty-operations-m4-20261104/`. Native protection inspected disabled; automatic CI remains paused. Next: publish final Test Run, merge reviewed PR and update the living plan. M5 management stop remains excluded.
+
+# Pods program authorization guide — issue 709
+
+- Issue: https://github.com/openape-ai/openape/issues/709. Branch and worktree: `bugfix/issue-709-pods-authorization-guide`, T3 checkout `t3-4732cf97-5896be8aa60b2b27`, base `b0e8dbb2b`.
+- Verified the README against the desktop broker, the ape-shell machine authorizer and its token checks. Next: review the documentation PR.
