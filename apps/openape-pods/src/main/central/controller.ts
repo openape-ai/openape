@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
-import type { CentralClient, CentralCommand, CentralOperation, CentralRuntime, CentralSnapshot, CentralState, CentralStatus, UncertainOperation } from '../../contracts/central'
+import type { CentralCommand, CentralOperation, CentralRuntime, CentralSnapshot, CentralState, CentralStatus, UncertainOperation } from '../../contracts/central'
 import { canonicalJson } from '../../contracts/canonical-json'
 import { centralHeartbeatMs, parseCentralSnapshot } from '../../contracts/central'
 import { encodeParts, manifestDigest, splitSnapshot } from '../../contracts/central-parts'
@@ -532,5 +532,3 @@ export class CentralController {
     this.online = false; await this.gate(0)
   }
 }
-
-export type DesktopCentralClient = Omit<CentralClient, 'changes'>

@@ -145,10 +145,7 @@
         "src/worker/entry.ts",
         "src/cli/entry.ts",
         "src/runtime/{shell-client,program-client,codex-mcp}.ts",
-        "src/worker/runs/script-entry.ts",
-        "src/worker/agent/sdk-host.ts",
-        "src/worker/master/host.ts",
-        "src/main/connections/auth-host.ts"
+        "src/worker/runs/script-entry.ts"
       ],
       "project": "**/*.{ts,vue}",
       // scripts/npm-runtime.mjs copies node_modules/npm into the app bundle by
