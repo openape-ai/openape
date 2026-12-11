@@ -29,11 +29,6 @@ export function renderMarkdown(src: string | undefined | null): string {
   return marked.parse(src, { async: false })
 }
 
-export function renderMarkdownInline(src: string | undefined | null): string {
-  if (!src) return ''
-  return marked.parseInline(src, { async: false })
-}
-
 /**
  * Render markdown, rewriting relative image sources to `${assetBase}/<path>`
  * so embedded images (`![](desc/before.png)`) resolve to the asset endpoint.
