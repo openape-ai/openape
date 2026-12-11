@@ -1,7 +1,6 @@
 import type { timeEntries } from '../database/schema'
 
 export const VALID_TYPE = new Set(['code', 'research', 'planning', 'review', 'admin', 'meeting'])
-export type EntryType = 'code' | 'research' | 'planning' | 'review' | 'admin' | 'meeting'
 
 type Row = typeof timeEntries.$inferSelect
 

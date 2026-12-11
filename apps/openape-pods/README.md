@@ -151,7 +151,7 @@ Uncommitted blobs remain unreachable; retries cannot silently change a source
 version or claim. Future-schema databases are rejected before modification;
 migration preserves a pre-upgrade SQLite backup.
 
-Schema 46 (issue 1455, M8) is one baseline, `src/worker/storage/schema.ts`: a new
+Schema 46 ([issue 1455](https://github.com/openape-ai/openape-history/issues/1820), M8) is one baseline, `src/worker/storage/schema.ts`: a new
 profile is created from it directly, and a schema-45 profile or backup is rebuilt
 into exactly that schema after its verified pre-upgrade copy (`upgrade.ts`).
 Profiles and backups below schema 45 are refused unchanged; open or restore them
@@ -215,28 +215,14 @@ atomic provisioning store; the Free IdP uses one SQL transaction for account
 and key creation. Disabled or conflicting identities require explicit recovery.
 The route creates no grants and does not invoke the normal safe-command seeder.
 
-Since issue 1473 (revision 4) the desktop knows no Shapes adapters. Before each
-call the broker verifies the assigned program file and asks the IdP
-(`POST /api/grants/authorize`) with the program's command name, its file hash and
-the exact argv; it starts the separate native tool sandbox only with a command
-token whose signature, issuer, Pod identity, execution target, argv hash and
-program hash it verified (see "Program calls" below). It neither resolves commands,
-installs adapters, invokes generic fallback nor executes shell text. Scripts must
-declare the capability and retain a current resource/assignment lease.
+For the current authorization path introduced in
+[issue 1473](https://github.com/openape-ai/openape-history/issues/1919), see
+[Program calls](#program-calls-issue-1473-revision-4).
 
-Only the authorized tool gets its connection cache. Cache updates are serialized,
-encrypted and flushed before cleanup, including refresh followed by a failed
-read. The broker bounds execution time and output, redacts original/rotated cache
-strings and polls identity/key/grant liveness during execution. Revocation or
-an unavailable authority cancels the tool. These controls do not make arbitrary
-third-party tools trustworthy: the assigned executable and entry files must be
-pinned and reviewed. Production provider network access is still unwired.
-
-Verification uses actual Ed25519 signatures, local HTTP IdP fixtures, SQLite
-transactions, native deny-default policies and development/packaged Electron
-runtimes. No real identities, Keychain items, provider credentials or grants have
-been accessed. The existing resource UI remains the M3A view; script dispatch and
-owner connection onboarding are M4 and M11.
+M3B verification covered identity provisioning and the broker implementation of
+that milestone using Ed25519 signatures, local HTTP IdP fixtures, SQLite,
+native sandbox policies and development and packaged Electron runtimes. Those
+checks used no real identities, Keychain items, provider credentials or grants.
 
 The app keeps the existing `@openape/apes` workspace only as a build dependency for
 the bundled ape-shell; desktop code must not import it or any other Shapes resolver
@@ -246,9 +232,11 @@ engine or new third-party authentication dependency is introduced.
 ## Program calls (issue 1473, revision 4)
 
 A program is assigned by its path, content hash, optional runtime descriptor and
-network hosts. Every ordinary program call is forwarded to ape-shell, which asks
-the IdP to resolve and authorize the exact target, argv and script/file hashes.
-The IdP owns Shapes and domain presentation; Pods does not interpret mail actions.
+network hosts. For an ordinary assigned program call, the desktop broker checks
+the pinned files and passes the exact invocation to ape-shell. Ape-shell requests
+authorization from the IdP, which resolves the command and owns its Shapes and
+domain presentation. Before execution, ape-shell verifies the returned token's
+signature, issuer, Pod identity, target host, argv and program and script hashes.
 A pending decision is awaited without consuming the active execution budget.
 Denied/revoked decisions never start the target. Reusable tokens retain all exact
 bindings; single-use decisions are consumed once and never cached.
@@ -427,8 +415,7 @@ or in the owner's MCP session; a model never approves it.
 
 ## M11: account onboarding
 
-The sidebar account button opens central account management. It shows exactly
-two accounts: Codex / GPT and the owner's DDISA account. The DDISA identity
+The sidebar account button opens the owner's DDISA account. The DDISA identity
 provider is discovered from the DDISA TXT record of the entered email's domain.
 Every Pod and grant uses that single owner implicitly.
 Signing in again with the same email keeps the connection and its Pod bindings;
@@ -579,17 +566,12 @@ boundary, clean-machine, actual provider/tenant refresh, physical sleep/wake and
 OS/CPU evidence. This separation permits testing a signed candidate before approving
 a release. The release review is an operator attestation, not an automated proof.
 
-The signing pipeline signs the three native executables before packaging, updates
-their runtime hashes, and prevents the packager from signing them a second time.
+The signing pipeline signs `dist/native/pods-helper` before recording its hash
+in the distribution bill of materials. The packager skips re-signing the helper.
 Electron receives only the JIT entitlement; there is no full-disk, root or App Sandbox
 entitlement. The app is verified, notarized and stapled before DMG generation; the
 DMG is then signed/notarized/stapled and checksummed. Actual hardened-runtime behavior
 and entitlements remain unverified until the candidate suite runs with Developer ID.
-
-The upstream o365 revision declares MIT without shipping LICENSE. Codex native Rust
-and Go dependency notices and the build-host public CA bundle require redistribution
-review. Npm metadata and collected text do not close those native license gates.
-No invented license text or real signing/provider secret is included.
 
 Manual update preparation uses fixed `codesign`, `spctl` and `plutil` calls to verify
 both installed and candidate apps, the same Developer ID team, application identity,
@@ -700,8 +682,8 @@ approvals and requires values to be assigned again.
 
 The credential broker uses a separate private script operation, verifies the pinned
 run lease and assigned alias before and after decryption, and never automatically
-places values in inputs, environment, prompts, metadata or audit messages. Codex
-still has only the assigned ape-shell gateway and cannot call credentials.get.
+places values in inputs, environment, prompts, metadata or audit messages.
+Proxy model calls accept text and have no access to `credentials.get`.
 Existing shared provider OAuth tokens cannot be extracted through this API.
 A script can explicitly include its readable secret in a prompt, log,
 checkpoint or file. Synthetic validation uses fake values and is not a proof of

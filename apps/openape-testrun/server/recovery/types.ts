@@ -1,5 +1,3 @@
-import type { InStatement } from '@libsql/client'
-
 export interface ObjectValue { bytes: Uint8Array, etag: string }
 export interface ObjectStore {
   get: (key: string) => Promise<ObjectValue | null>
@@ -42,4 +40,3 @@ export interface RecoveryConfig {
   secretAccessKey: string
   encryptionKey: string
 }
-export type ReplayStatement = InStatement

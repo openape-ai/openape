@@ -1,6 +1,5 @@
 ---
 "@openape/ape-calls": patch
-"@openape/ape-kpi": patch
 "@openape/ape-plans": patch
 "@openape/ape-pr": patch
 "@openape/ape-secrets": patch

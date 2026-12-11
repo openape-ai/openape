@@ -6,144 +6,139 @@ Includes packages, modules, apps and examples. Arrows point to dependencies.
 ```mermaid
 graph LR
   subgraph packages
-    w10["@openape/agent-runtime"]
-    w11["@openape/ape-calls"]
-    w12["@openape/ape-kpi"]
-    w13["@openape/ape-plans"]
-    w14["@openape/ape-pr"]
-    w15["@openape/ape-secrets"]
-    w16["@openape/ape-tasks"]
-    w17["@openape/ape-testruns"]
-    w18["@openape/ape-timetrack"]
-    w19["@openape/apes"]
-    w20["@openape/attention-events"]
-    w21["@openape/auth"]
-    w22["@openape/cli-auth"]
-    w23["@openape/codex-proxy"]
-    w24["@openape/core"]
-    w25["@openape/grants"]
-    w29["@openape/pods-protocol"]
-    w30["@openape/prompt-injection-detector"]
-    w31["@openape/proof-cli"]
-    w32["@openape/protocol-conformance"]
-    w33["@openape/proxy"]
-    w34["@openape/report-contracts"]
-    w35["@openape/secrets-crypto"]
-    w36["@openape/shapes"]
-    w37["@openape/sp-tasks"]
-    w38["@openape/unstorage-s3-driver"]
+    w9["@openape/agent-runtime"]
+    w10["@openape/ape-calls"]
+    w11["@openape/ape-plans"]
+    w12["@openape/ape-pr"]
+    w13["@openape/ape-secrets"]
+    w14["@openape/ape-tasks"]
+    w15["@openape/ape-testruns"]
+    w16["@openape/ape-timetrack"]
+    w17["@openape/apes"]
+    w18["@openape/attention-events"]
+    w19["@openape/auth"]
+    w20["@openape/cli-auth"]
+    w21["@openape/codex-proxy"]
+    w22["@openape/core"]
+    w23["@openape/grants"]
+    w27["@openape/pods-protocol"]
+    w28["@openape/prompt-injection-detector"]
+    w29["@openape/proof-cli"]
+    w30["@openape/protocol-conformance"]
+    w31["@openape/proxy"]
+    w32["@openape/report-contracts"]
+    w33["@openape/secrets-crypto"]
+    w34["@openape/shapes"]
+    w35["@openape/sp-tasks"]
+    w36["@openape/unstorage-s3-driver"]
   end
   subgraph modules
-    w26["@openape/nuxt-auth-idp"]
-    w27["@openape/nuxt-auth-sp"]
+    w24["@openape/nuxt-auth-idp"]
+    w25["@openape/nuxt-auth-sp"]
   end
   subgraph apps
-    w0["@openape-dashboard/app"]
-    w1["@openape-git/app"]
-    w2["@openape-monitor/app"]
-    w3["@openape-plans/app"]
-    w4["@openape-pods-relay/app"]
-    w5["@openape-pr/app"]
-    w6["@openape-secrets/app"]
-    w7["@openape-tasks/app"]
-    w8["@openape-testrun/app"]
-    w9["@openape-timetrack/app"]
-    w28["@openape/pods"]
-    w39["docs"]
-    w41["openape-free-idp"]
+    w0["@openape-git/app"]
+    w1["@openape-monitor/app"]
+    w2["@openape-plans/app"]
+    w3["@openape-pods-relay/app"]
+    w4["@openape-pr/app"]
+    w5["@openape-secrets/app"]
+    w6["@openape-tasks/app"]
+    w7["@openape-testrun/app"]
+    w8["@openape-timetrack/app"]
+    w26["@openape/pods"]
+    w37["docs"]
+    w39["openape-free-idp"]
   end
   subgraph examples
-    w40["openape-e2e"]
-    w42["openape-idp-example"]
-    w43["openape-sp-example"]
+    w38["openape-e2e"]
+    w40["openape-idp-example"]
+    w41["openape-sp-example"]
   end
-  w0 --> w27
+  w0 --> w20
+  w0 --> w22
+  w0 --> w23
+  w0 --> w25
+  w0 --> w38
   w1 --> w22
-  w1 --> w24
   w1 --> w25
-  w1 --> w27
-  w1 --> w40
-  w2 --> w24
-  w2 --> w27
-  w3 --> w13
+  w2 --> w11
+  w2 --> w25
+  w2 --> w32
+  w2 --> w38
+  w3 --> w19
+  w3 --> w22
+  w3 --> w25
+  w3 --> w26
   w3 --> w27
-  w3 --> w34
-  w3 --> w40
-  w4 --> w21
-  w4 --> w24
-  w4 --> w27
-  w4 --> w28
-  w4 --> w29
-  w4 --> w40
-  w5 --> w27
-  w5 --> w40
-  w6 --> w24
-  w6 --> w27
-  w6 --> w35
-  w6 --> w37
-  w7 --> w27
-  w8 --> w27
-  w8 --> w34
-  w8 --> w40
-  w9 --> w27
-  w10 --> w22
-  w10 --> w24
-  w11 --> w22
-  w11 --> w31
-  w12 --> w22
-  w12 --> w31
-  w13 --> w22
-  w13 --> w31
-  w14 --> w22
-  w14 --> w31
-  w15 --> w22
-  w15 --> w31
-  w15 --> w35
-  w16 --> w22
-  w16 --> w31
+  w3 --> w38
+  w4 --> w25
+  w4 --> w38
+  w5 --> w22
+  w5 --> w25
+  w5 --> w33
+  w5 --> w35
+  w6 --> w25
+  w7 --> w25
+  w7 --> w32
+  w7 --> w38
+  w8 --> w25
+  w9 --> w20
+  w9 --> w22
+  w10 --> w20
+  w10 --> w29
+  w11 --> w20
+  w11 --> w29
+  w12 --> w20
+  w12 --> w29
+  w13 --> w20
+  w13 --> w29
+  w13 --> w33
+  w14 --> w20
+  w14 --> w29
+  w15 --> w20
+  w15 --> w29
+  w15 --> w32
+  w16 --> w20
+  w16 --> w29
+  w17 --> w9
+  w17 --> w20
   w17 --> w22
+  w17 --> w23
   w17 --> w31
   w17 --> w34
-  w18 --> w22
-  w18 --> w31
-  w19 --> w10
+  w17 --> w38
   w19 --> w22
-  w19 --> w24
-  w19 --> w25
-  w19 --> w33
-  w19 --> w36
-  w19 --> w40
-  w21 --> w24
-  w25 --> w24
-  w26 --> w21
-  w26 --> w24
-  w26 --> w25
-  w26 --> w36
-  w27 --> w21
-  w27 --> w24
-  w28 --> w19
-  w28 --> w22
-  w28 --> w24
-  w28 --> w25
-  w28 --> w29
+  w23 --> w22
+  w24 --> w19
+  w24 --> w22
+  w24 --> w23
+  w24 --> w34
+  w25 --> w19
+  w25 --> w22
+  w26 --> w17
+  w26 --> w20
+  w26 --> w22
+  w26 --> w23
+  w26 --> w27
+  w29 --> w20
+  w30 --> w22
+  w30 --> w23
   w31 --> w22
-  w32 --> w24
-  w32 --> w25
-  w33 --> w24
-  w36 --> w24
-  w36 --> w25
-  w40 --> w26
-  w40 --> w27
-  w41 --> w21
-  w41 --> w24
+  w34 --> w22
+  w34 --> w23
+  w38 --> w24
+  w38 --> w25
+  w39 --> w19
+  w39 --> w22
+  w39 --> w23
+  w39 --> w24
+  w39 --> w38
+  w40 --> w24
+  w40 --> w36
+  w40 --> w38
+  w41 --> w19
+  w41 --> w22
+  w41 --> w23
   w41 --> w25
-  w41 --> w26
-  w41 --> w40
-  w42 --> w26
-  w42 --> w38
-  w42 --> w40
-  w43 --> w21
-  w43 --> w24
-  w43 --> w25
-  w43 --> w27
 ```

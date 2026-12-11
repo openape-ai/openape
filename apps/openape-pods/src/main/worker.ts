@@ -4,8 +4,6 @@ import { RuntimeWorker } from './runtime-worker'
 import { CredentialCache } from './connections/cache'
 import type { WorkerStatus } from '../contracts/ipc'
 
-export { grantPodName } from './runtime-worker'
-
 export class FixtureWorker extends RuntimeWorker {
   constructor(publish: (status: WorkerStatus) => void) {
     super(publish, {

@@ -297,7 +297,7 @@ Exposes all grant operations as MCP tools so AI agents (Claude Desktop, Cursor, 
 ## See Also
 
 - [DDISA Protocol](https://github.com/openape-ai/protocol) — the underlying identity and authorization protocol
-- [OpenApe Docs](https://docs.openape.at) — full platform documentation
+- [OpenApe Docs](https://docs.openape.ai) — full platform documentation
 - [`escapes`](https://github.com/openape-ai/escapes) — Rust binary for privilege escalation (`apes run --as root`)
 
 ## License
