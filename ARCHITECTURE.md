@@ -52,7 +52,7 @@ discovery, callback, session, well-known endpoints). The web apps below are
 thin shells around exactly these modules (see their `nuxt.config.ts`).
 
 **`apps/` — deployables.** Active applications include the free IdP, the
-proof-link services, Monitor, Dashboard, Secrets and Pods services; see the
+proof-link services, Monitor, Secrets and Pods services; see the
 [workspace map](docs/architecture/workspace-map.md) for the maintained inventory.
 Troop, Chat, CRM, Nest, ape-agent and Question Service source/history are preserved
 in the separate legacy repository. Their retired runtime boundaries are documented
@@ -89,7 +89,6 @@ by `compose/chatty.yml` (compose project `openape-prod`), each publishing on
 | `timetrack` | `timetrack` | openape-timetrack | 3011 | timetrack.openape.ai |
 | `pr` | `pr` | openape-pr | 3014 | pr.openape.ai |
 | `monitor` | `monitor` | openape-monitor | 3018 | monitor.openape.ai |
-| `dashboard` | `dashboard` | openape-dashboard | 3022 | dashboard.openape.ai |
 | `secrets` | `secrets` | openape-secrets | 3025 | secrets.openape.ai |
 | `pods-idp` | `pods-idp` | openape-free-idp (image `openape-pods-idp`) | 3027 | pods.openape.ai |
 | `pods-relay` | `pods-relay` | openape-pods-relay | 3028 | pods.openape.ai |

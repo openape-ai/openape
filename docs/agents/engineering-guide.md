@@ -139,7 +139,7 @@ The release script never commits or pushes. Do not publish an unmerged version.
 **Prod = tested images** (seit 2026-06-10): die Web-Apps laufen als Container (Image-Namen `registry.openape.ai/…`, per `docker pussh` hochgeladen), orchestriert von `scripts/deploy-image.mjs` + `compose/chatty.yml` (auf chatty unter `/home/openape/prod/`, compose-Projekt `openape-prod`).
 
 ```bash
-pnpm run deploy:image <target...>   # free-idp | troop | chat | testrun | tasks | pr | plans | timetrack | monitor | dashboard | crm
+pnpm run deploy:image <target...>   # free-idp | troop | chat | testrun | tasks | pr | plans | timetrack | monitor | crm
 pnpm run deploy:image --all
 ```
 
@@ -156,7 +156,6 @@ Ablauf pro Target: turbo build (.output, Mac, warme Caches) → COPY-only amd64-
 | `timetrack`  | 3011 | openape-timetrack      |
 | `monitor`    | 3018 | openape-monitor        |
 | `pr`         | 3014 | openape-pr             |
-| `dashboard`  | 3022 | openape-dashboard      |
 | `crm`        | 3024 | openape-crm            |
 | `git`        | 3026 | openape-git (stillgelegt seit 2026-11, nicht mehr deployt) |
 
