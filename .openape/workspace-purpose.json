@@ -1,6 +1,5 @@
 {
   "apps/docs": "Öffentliche OpenApe-Dokumentation.",
-  "apps/openape-dashboard": "Dashboard für OpenApe-Dienste.",
   "apps/openape-free-idp": "DDISA Identity Provider, Benutzer, Agenten und Grants.",
   "apps/openape-git": "Native Git-Forge, PRs, Mirrors und Commit-Checks.",
   "apps/openape-monitor": "Uptime-Überwachung und Benachrichtigungen.",
@@ -31,7 +30,6 @@
   "packages/shapes": "Adapter-Parsing, Registry und Installation von Shapes.",
   "packages/sp-tasks": "Aufgabenwarteschlange für Service-Agenten.",
   "packages/apes": "OpenApe-CLI: Identitäten, Grants, Agenten und Werkzeuge.",
-  "packages/ape-kpi": "Kommandozeile und Client für kpi.",
   "packages/ape-plans": "Kommandozeile und Client für plans.",
   "packages/ape-secrets": "Kommandozeile und Client für secrets.",
   "packages/secrets-crypto": "Tresor-Verschlüsselung für Secrets, gemeinsam für App und CLI.",

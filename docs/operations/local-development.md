@@ -35,7 +35,6 @@ mount components with Nuxt-UI stubs; geometry tests use a real browser.
 | Workspace | Start | Configuration source | Login / test data | Available checks |
 |---|---|---|---|---|
 | `docs` | `pnpm --filter docs dev` → `nuxt dev` | [apps/docs/nuxt.config.ts](../../apps/docs/nuxt.config.ts) | Kein SP-Login; Laufzeit-/CLI-Konfiguration im Paket lesen. | `test`, `typecheck` |
-| `@openape-dashboard/app` | `pnpm --filter @openape-dashboard/app dev` → `nuxt dev --port 3022` | [apps/openape-dashboard/nuxt.config.ts](../../apps/openape-dashboard/nuxt.config.ts) | Lokaler IdP + leere lokale App-Datenbank; CLI-/UI-Daten app-spezifisch anlegen. | `test`, `typecheck` |
 | `openape-free-idp` | `pnpm --filter openape-free-idp dev` → `nuxt dev --port 3002` | [apps/openape-free-idp/nuxt.config.ts](../../apps/openape-free-idp/nuxt.config.ts) | IdP-Fixture mit isoliertem Store und Testidentitäten. | `test`, `test:e2e`, `typecheck` |
 | `@openape-git/app` | `pnpm --filter @openape-git/app dev` → `nuxt dev --port 3026` | [apps/openape-git/nuxt.config.ts](../../apps/openape-git/nuxt.config.ts) | Lokaler IdP + leere lokale App-Datenbank; CLI-/UI-Daten app-spezifisch anlegen. | `test`, `typecheck` |
 | `@openape-monitor/app` | `pnpm --filter @openape-monitor/app dev` → `nuxt dev --port 3018` | [apps/openape-monitor/nuxt.config.ts](../../apps/openape-monitor/nuxt.config.ts) | Lokaler IdP + leere lokale App-Datenbank; CLI-/UI-Daten app-spezifisch anlegen. | `test`, `typecheck` |
