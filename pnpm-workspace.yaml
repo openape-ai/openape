@@ -43,8 +43,8 @@ minimumReleaseAgeExclude:
 catalog:
   '@antfu/eslint-config': ^10.0.0
   '@changesets/cli': ^3.1.0
-  '@iconify-json/lucide': ^1.2.162
-  '@nuxt/kit': ^4.7.0
+  '@iconify-json/lucide': ^1.2.164
+  '@nuxt/kit': ^4.7.1
   '@nuxt/module-builder': ^1.0.4
   '@nuxt/ui': ^4.13.1
   '@types/node': ^22.20.7
@@ -52,7 +52,7 @@ catalog:
   '@types/web-push': ^3.6.4
   '@types/ws': ^8.18.1
   '@vite-pwa/nuxt': ^2.0.5
-  '@vitejs/plugin-vue': ^6.0.11
+  '@vitejs/plugin-vue': ^6.1.1
   '@vitest/browser': ^5.1.1
   '@vitest/browser-playwright': ^5.1.2
   '@vitest/coverage-istanbul': ^5.1.2
@@ -65,10 +65,10 @@ catalog:
   'h3': ^1.15.11
   # GHSA-834v-8h66-3h79. Exact pin: 21.0.4 is still inside the seven-day quarantine.
   'happy-dom': 21.0.4
-  'jose': ^6.2.18
-  'marked': ^18.3.0
+  'jose': ^6.3.0
+  'marked': ^18.4.0
   # Nuxt/Nitro/Vite-builder advisories fixed in 4.6.3; 4.6.4 published 2026-11-02.
-  'nuxt': ^4.7.0
+  'nuxt': ^4.7.1
   'ofetch': ^1.5.1
   # Keep Playwright identical: CLI and tests share a registry. Duplicate versions
   # can report "No tests found" instead of a version warning.
@@ -81,7 +81,7 @@ catalog:
   'ulid': ^3.0.2
   'vitest': ^5.1.2
   'vue': ^3.5.41
-  'vue-tsc': ^3.3.5
+  'vue-tsc': ^3.4.1
   'web-push': ^4.0.0
   'ws': ^8.21.0
   'yaml': ^2.9.0

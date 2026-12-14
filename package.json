@@ -37,8 +37,8 @@
     "@changesets/cli": "catalog:",
     "@vitest/coverage-istanbul": "catalog:",
     "eslint": "catalog:",
-    "knip": "^6.49.0",
+    "knip": "^6.53.0",
     "marked": "catalog:",
-    "turbo": "^2.11.13"
+    "turbo": "^2.11.14"
   }
 }
