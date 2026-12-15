@@ -19,12 +19,6 @@
 - PR: https://github.com/openape-ai/openape-history/issues/2160, explicitly related to the issue. Cross-model review (GPT-6 Astra, Claude Fable 5.1) of `8ad9bd90`; all findings fixed with tests. Pre-push affected unit gate passed on `b68bae94` (core 168, grants 407, nuxt-auth-idp 881, free IdP 426, apes 683 passed / 8 skipped). The gate had been blocked by new high advisories on main, fixed separately in issue 1552 / PR 525.
 - Next: merge, `pnpm check:ci`, `pnpm deploy:image free-idp`, publish the jev shape and verify the daemon Pod run.
 
-# Dashboard Traefik routing — issue 1550
-
-- Issue: https://github.com/openape-ai/openape-history/issues/2154. Owner approved in chat. Branch `bugfix/issue-1550-dashboard-traefik-routing`, base `bbe1fda5`.
-- The dashboard routers referenced the missing `redirect-to-https@docker`/`gzip@docker` middlewares, so Traefik dropped them (external 404) and the issue 1549 deploy rolled the dashboard back. The middlewares are now defined in the dashboard's own labels.
-- Next: merge, deploy the dashboard, verify external health and the issue 1549 refusal check.
-
 # Raw bearer issuer check — issue 1549
 
 - Issue: https://github.com/openape-ai/openape-history/issues/2152. Owner approved fix and rollout in chat. Branch `bugfix/issue-1549-raw-bearer-issuer-check`, canonical base `99fb36a2`.
