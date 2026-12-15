@@ -6,7 +6,7 @@ Package details: [workspace map](docs/architecture/workspace-map.md). Checked 20
 ```text
 ① Identity & access ──────── every other part signs in and is authorized here
         │
-        ├── ② Work apps        tasks · timetrack · git · monitor · dashboard · docs
+        ├── ② Work apps        tasks · timetrack · git · monitor · docs
         ├── ③ Evidence         Reports (testrun) · Plans · PR review results
         ├── ④ Pods             automation on the Mac, relay, phone inbox
         └── ⑤ CLI              apes + per-service ape-* CLIs
@@ -29,7 +29,7 @@ DDISA identity, grants, secrets and authorized egress.
 
 ## ② Work apps
 
-`apps/openape-{tasks,timetrack,git,monitor,dashboard}` and `apps/docs`.
+`apps/openape-{tasks,timetrack,git,monitor}` and `apps/docs`.
 
 ## ③ Evidence
 
@@ -50,14 +50,14 @@ Everything that ends as a reviewable link.
 ## ⑤ CLI
 
 `packages/apes` is the main CLI (identity, grants, agents, shapes via `packages/shapes`).
-Per-service CLIs: `packages/ape-{tasks,timetrack,plans,pr,secrets,testruns,calls,kpi}`,
+Per-service CLIs: `packages/ape-{tasks,timetrack,plans,pr,secrets,testruns,calls}`,
 sharing `packages/proof-cli`.
 
 ## ⑥ Operations
 
 | Where | What runs | Source |
 | --- | --- | --- |
-| chatty.delta-mind.at | idp, pods-idp, pods-relay, testrun, plans, pr, tasks, timetrack, monitor, secrets, dashboard | `compose/chatty.yml` |
+| chatty.delta-mind.at | idp, pods-idp, pods-relay, testrun, plans, pr, tasks, timetrack, monitor, secrets | `compose/chatty.yml` |
 | chatty.delta-mind.at | Static sites (docs, website, delta-mind, …) | `compose/docs-site.yml`, sibling repos |
 | repos.openape.ai | Retired native forge (code kept, not deployed) | `apps/openape-git` |
 | Local | Integration stack | `compose/local-stack.yml` |

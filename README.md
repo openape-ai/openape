@@ -6,7 +6,7 @@ OpenApe is the reference implementation of **DDISA** (DNS-Discoverable Identity 
 Authorization): people sign in with their e-mail domain and a passkey, agents with a
 registered Ed25519 key and a signed challenge, and services authorize both through revocable
 grants. On top of that identity layer the monorepo ships the
-IdP, the secrets vault, work apps (tasks, timetrack, monitor, dashboard), evidence services
+IdP, the secrets vault, work apps (tasks, timetrack, monitor), evidence services
 (Reports, Plans, PR reviews), Pods for automation on the Mac, and the `apes` CLI.
 
 [MAP.md](MAP.md) shows which part does what and where it runs;
